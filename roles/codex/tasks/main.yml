@@ -1,0 +1,12 @@
+---
+- name: ~/.codex/AGENTS.md
+  file: path={{ ansible_env.HOME }}/.codex/AGENTS.md src={{ role_path }}/files/AGENTS.md state=link
+
+- name: ~/.claude/CLAUDE.md
+  file: path={{ ansible_env.HOME }}/.codex/AGENTS.md src={{ role_path }}/files/AGENTS.md state=link
+
+- name: ~/.config/mcp-lsp-bridge/
+  file: path={{ ansible_env.HOME }}/.config/mcp-lsp-bridge state=directory
+
+- name: ~/.config/mcp-lsp-bridge/lsp_config.json
+  file: path={{ ansible_env.HOME }}/.config/mcp-lsp-bridge/lsp_config.json src={{ role_path }}/mcp-lsp-bridge/lsp_config.json
