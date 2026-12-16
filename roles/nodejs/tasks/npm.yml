@@ -13,7 +13,6 @@
   #   name: "{{ item }}"
   #   state: latest
   loop:
-    - "@anthropic-ai/claude-code"
     - "@devcontainers/cli"
     - "@github/copilot"
     - "@github/copilot-language-server"

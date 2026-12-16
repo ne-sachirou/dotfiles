@@ -75,6 +75,7 @@ brew 'noti'
 brew 'nss' # mkcert Firefox
 brew 'nuget'
 brew 'openapi-generator'
+brew 'opentofu'
 brew 'parallel' # GNU parallel
 brew 'pass'
 brew 'pass-otp'

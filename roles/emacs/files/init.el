@@ -27,7 +27,8 @@
        csharp-mode consult company-web company-terraform coffee-mode
        async all-the-icons ag ac-cider))
  '(ruby-insert-encoding-magic-comment nil)
- '(safe-local-variable-values '((hcl-indent-level . 2) (evil-shift-width . 2))))
+ '(safe-local-variable-values
+    '((evil-shift-width . 4) (hcl-indent-level . 2) (evil-shift-width . 2))))
 (custom-set-faces
  ;; custom-set-faces was added by Custom.
  ;; If you edit it by hand, you could mess it up, so be careful.
