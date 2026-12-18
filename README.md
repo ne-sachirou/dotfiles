@@ -33,6 +33,15 @@ cd ~/dotfiles
 sudo nix run nix-darwin/nix-darwin-26.05#darwin-rebuild -- switch --flake .#ne-sachirou-hatena
 ```
 
+適用後に手で行ふ設定。
+
+- 1Password の設定で SSH agent を有效にする(`~/.ssh/config` が `IdentityAgent` で參照する)。
+- `gh auth login`(GitHub CLI の認證。Nix では管理しない)。
+- Hex への publish: API key は 1Password に置き、publish の時だけ讀む。
+  `HEX_API_KEY="$(op read '<secret reference>')" mix hex.publish`
+
+- 既存の repo に `git-secrets` の hook を入れる: その repo で `git init`(新規の `git init` / `git clone` には自動で入る)。
+
 host を增やす時は `machines/<host>/` を作り、`flake.nix` の `darwinConfigurations` に足す。
 
 ## 日常
