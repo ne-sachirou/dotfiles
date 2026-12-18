@@ -1,1 +1,0 @@
-{:files {:pattern #"^(agperl|ag-godef|ag-scaladef|ag-tsdef|docker-gc|etags-of|git-gone|mackerel-plugin-speedtest)$"}}

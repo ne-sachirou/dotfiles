@@ -1,0 +1,52 @@
+version: "3"
+
+vars:
+  HOST: ne-sachirou-hatena
+
+tasks:
+  default:
+    cmds:
+      - task --list
+    silent: true
+
+  bootstrap:
+    desc: darwin-rebuild がまだ無い時の初回適用(nix-darwin を導入する)
+    cmds:
+      - sudo nix run nix-darwin/nix-darwin-26.05#darwin-rebuild -- switch --flake .#{{.HOST}}
+
+  switch:
+    desc: 設定を適用する
+    cmds:
+      - sudo darwin-rebuild switch --flake .#{{.HOST}}
+
+  build:
+    desc: 適用せずに build だけ行ふ
+    cmds:
+      - darwin-rebuild build --flake .#{{.HOST}}
+
+  check:
+    desc: flake を檢査する
+    cmds:
+      - nix flake check
+
+  fmt:
+    desc: Nix file を整形する
+    cmds:
+      - nix fmt
+
+  update:
+    desc: flake.lock を更新する(release 內の更新のみ。release の更新は手動)
+    cmds:
+      - nix flake update
+
+  karabiner:save:
+    desc: GUI で設定した Karabiner-Elements の設定を repo へ取込む
+    cmds:
+      - jq . ~/.config/karabiner/karabiner.json > home/karabiner/karabiner.json
+      - git diff --stat -- home/karabiner/karabiner.json
+
+  terminal:save:
+    desc: Terminal.app の Molokai profile(window size・font 含む)を repo へ取込む
+    cmds:
+      - defaults export com.apple.Terminal - | plutil -extract 'Window Settings.Molokai' xml1 -o home/terminal/Molokai.terminal -
+      - git diff --stat -- home/terminal/Molokai.terminal

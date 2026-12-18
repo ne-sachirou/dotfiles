@@ -3,6 +3,10 @@
 .lsp/.cache/
 __pycache__/
 
+# Nix
+/result
+/result-*
+
 
 # Created by https://www.toptal.com/developers/gitignore/api/ansible
 # Edit at https://www.toptal.com/developers/gitignore?templates=ansible
@@ -11,3 +15,6 @@ __pycache__/
 *.retry
 
 # End of https://www.toptal.com/developers/gitignore/api/ansible
+
+# 暗號文は公開 repo に置かない(非公開 repo `dotfiles-secrets` へ)
+*.age

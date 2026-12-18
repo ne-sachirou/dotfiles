@@ -1,0 +1,103 @@
+# {{{ editor / pager
+EDITOR=vim
+PAGER='less -X'
+LESS='-iMR'
+GOPATH=$HOME/go
+export EDITOR PAGER LESS GOPATH
+# }}} editor / pager
+
+# {{{ PATH
+# Nix の PATH(/etc/profiles/per-user/...)を先頭に保ち、それ以外を後ろへ置く。
+# Homebrew(cask)と、cargo / go / pip 等で入れた物は Nix 版より後ろ。
+typeset -U path
+if [[ -x /opt/homebrew/bin/brew ]]; then
+  eval "$(/opt/homebrew/bin/brew shellenv)"
+  path=(${path:#(/opt/homebrew/bin|/opt/homebrew/sbin)})
+fi
+path=(
+  $HOME/dotfiles/bin
+  $path
+  /opt/homebrew/bin
+  /opt/homebrew/sbin
+  $HOME/.local/bin
+  $HOME/.cargo/bin
+  $HOME/go/bin
+  $HOME/.rd/bin
+)
+export PATH
+# }}} PATH
+
+# {{{ abbrev / alias
+abbrev-alias -g be='bundle exec'
+abbrev-alias -g g=git
+
+alias j='docker run -it -v "$(pwd):/mnt" --rm nesachirou/jlang'
+alias vi='emacsclient -nw' # Emacs は 4.6 で導入する
+# }}} abbrev / alias
+
+# {{{ history
+setopt hist_reduce_blanks
+autoload -U history-search-end
+zle -N history-beginning-search-backward-end history-search-end
+zle -N history-beginning-search-forward-end history-search-end
+bindkey "^p" history-beginning-search-backward-end
+bindkey "^n" history-beginning-search-forward-end
+# }}} history
+
+# {{{ prompt
+GIT_PS1_SHOWDIRTYSTATE=1
+GIT_PS1_SHOWUPSTREAM=1
+GIT_PS1_SHOWUNTRACKEDFILES=1
+GIT_PS1_SHOWSTASHSTATE=1
+export GIT_PS1_SHOWDIRTYSTATE GIT_PS1_SHOWUPSTREAM GIT_PS1_SHOWUNTRACKEDFILES GIT_PS1_SHOWSTASHSTATE
+setopt PROMPT_SUBST
+setopt TRANSIENT_RPROMPT
+precmd () {
+  PROMPT="%F{blue}%*%f %F{red}%?%f%F{blue}%#%f "
+  RPROMPT="%F{blue}[%f%F{red}%~$(__git_ps1)%f %F{blue}]%f"
+  export PROMPT RPROMPT
+}
+# }}} prompt
+
+# {{{ cd
+function list_status() {
+  if [ -n "$BUFFER" ]; then
+    zle accept-line
+    return 0
+  fi
+  echo
+  ls -aFG
+  if [ "$(git rev-parse --is-inside-work-tree 2> /dev/null)" = 'true' ]; then
+    echo
+    echo -e "\e[0;33m--- git status ---\e[0m"
+    git -c color.status=always status -sb  --show-stash | head -n 20
+  fi
+}
+
+function do_enter() {
+  pwd > /tmp/pwd_11a37b13f64c46bfb5a0282279e6bb38
+  list_status
+  zle reset-prompt
+}
+zle -N do_enter
+bindkey '^m' do_enter
+
+function chpwd() {
+  pwd > /tmp/pwd_11a37b13f64c46bfb5a0282279e6bb38
+}
+if [ -e /tmp/pwd_11a37b13f64c46bfb5a0282279e6bb38 ]; then
+  cd "$(cat /tmp/pwd_11a37b13f64c46bfb5a0282279e6bb38)" || return
+fi
+# }}} cd
+
+# {{{ anyframe
+# bindkey '^r' history-incremental-search-backward # This is zsh default.
+bindkey '^r' anyframe-widget-execute-history
+# }}}
+
+# {{{ 祕密の値
+# agenix(`/run/agenix/<name>`。machines/*/secrets.nix で宣言)から讀む。
+[[ -r /run/agenix/litellm-api-key ]] && export LITELLM_API_KEY="$(</run/agenix/litellm-api-key)"
+# }}}
+
+# vim:set ft=zsh fdm=marker:
