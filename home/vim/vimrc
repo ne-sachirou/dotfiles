@@ -8,6 +8,26 @@ set ambiwidth=double
 set autoindent smartindent
 set backupdir=~/.vim/tmp,. directory=~/.vim/tmp,. undodir=~/.vim/tmp,.
 set clipboard=unnamed
+" Nix 版の vim は X11 の clipboard で macOS の pasteboard に繋がらない。yank / delete / change を pbcopy へ流す。
+if has('mac') || has('macunix') || system('uname') =~# '^Darwin'
+  augroup vimrc_clipboard
+    autocmd!
+    autocmd TextYankPost * if v:event.regname ==# '' | call system('pbcopy', join(v:event.regcontents, "\n") . (v:event.regtype ==# 'V' ? "\n" : '')) | endif
+  augroup END
+
+  " paste の前に pasteboard の内容を無名 register へ取り込む。
+  function! s:PullClipboard(keys) abort
+    let l:text = system('pbpaste')
+    if v:shell_error == 0 && l:text !=# '' && l:text !=# getreg('"')
+      call setreg('"', l:text, l:text =~# '\n$' ? 'V' : 'v')
+    endif
+    return a:keys
+  endfunction
+else
+  function! s:PullClipboard(keys) abort
+    return a:keys
+  endfunction
+endif
 set display+=lastline
 set expandtab shiftwidth=2 tabstop=2 softtabstop=2
 set fileformats=unix,dos
@@ -66,12 +86,12 @@ autocmd vimrc BufNewFile,BufReadPost Makefile setl noet
 autocmd vimrc BufNewFile,BufReadPost *.xrl,*.yrl setl ft=erlang
 
 
-nmap p     <Plug>(yankround-p)
-xmap p     <Plug>(yankround-p)
-nmap P     <Plug>(yankround-P)
-nmap gp    <Plug>(yankround-gp)
-xmap gp    <Plug>(yankround-gp)
-nmap gP    <Plug>(yankround-gP)
+nmap <expr> p     <SID>PullClipboard('<Plug>(yankround-p)')
+xmap <expr> p     <SID>PullClipboard('<Plug>(yankround-p)')
+nmap <expr> P     <SID>PullClipboard('<Plug>(yankround-P)')
+nmap <expr> gp    <SID>PullClipboard('<Plug>(yankround-gp)')
+xmap <expr> gp    <SID>PullClipboard('<Plug>(yankround-gp)')
+nmap <expr> gP    <SID>PullClipboard('<Plug>(yankround-gP)')
 nmap <C-p> <Plug>(yankround-prev)
 nmap <C-n> <Plug>(yankround-next)
 
