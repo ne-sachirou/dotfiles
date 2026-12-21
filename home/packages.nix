@@ -51,6 +51,7 @@
     nss
     shellcheck
     sshuttle
+    swiftlint
     universal-ctags
     yamllint
 
