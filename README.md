@@ -2,7 +2,7 @@
 
 nix-darwin + home-manager(flake)で、MacBook を宣言的に管理する。
 
-| 場所 | 内容 |
+| 場所 | 內容 |
 |---|---|
 | `flake.nix` | 入力(nixpkgs / nix-darwin / home-manager / agenix 等)と出力 |
 | `machines/<host>/` | システム設定(Homebrew cask・launchd・agenix の宣言) |
@@ -40,7 +40,7 @@ sudo nix run nix-darwin/nix-darwin-26.05#darwin-rebuild -- switch --flake .#ne-s
 - Hex への publish: API key は 1Password に置き、publish の時だけ讀む。
   `HEX_API_KEY="$(op read '<secret reference>')" mix hex.publish`
 
-- 既存の repo に `git-secrets` の hook を入れる: その repo で `git init`(新規の `git init` / `git clone` には自動で入る)。
+- 旣存の repo に `git-secrets` の hook を入れる: その repo で `git init`(新規の `git init` / `git clone` には自動で入る)。
 
 host を增やす時は `machines/<host>/` を作り、`flake.nix` の `darwinConfigurations` に足す。
 
