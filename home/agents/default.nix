@@ -1,6 +1,6 @@
 # Codex と Claude Code が共通に讀む指示・自作 skill の置き場。
 # settings.json / config.toml / plugins はアプリが書くので管理しない。
-{ lib, ... }:
+{ lib, pkgs, ... }:
 let
   skillsDir = ./skills;
   skillNames = builtins.attrNames (
@@ -20,6 +20,14 @@ let
   );
 in
 {
+  # Claude Code の typescript-lsp plugin(plugin 自體は管理しない)が PATH から呼ぶ。
+  # Nix 版 typescript-language-server は typescript を同梱しないので、tsserver の爲に typescript も入れる。
+  # typescript-language-server は emacs(eglot)用にも入れてゐる。
+  home.packages = with pkgs; [
+    typescript
+    typescript-language-server
+  ];
+
   home.file = {
     ".codex/AGENTS.md".source = ./AGENTS.md;
     ".claude/CLAUDE.md".source = ./AGENTS.md;
