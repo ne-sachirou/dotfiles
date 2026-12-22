@@ -30,6 +30,17 @@
   # ~/.config/uv/uv.toml(uv。公開から 3 日經つた package だけを使ふ)
   xdg.configFile."uv/uv.toml".source = ./uv/uv.toml;
 
+  # ~/.npmrc(npm。公開から 3 日經つた version だけを使ふ)
+  home.file.".npmrc".text = ''
+    min-release-age=3
+  '';
+
+  # pnpm の global 設定(macOS では ~/Library/Preferences/pnpm/config.yaml)。
+  # minimumReleaseAge は分単位。3 日 = 4320 分。
+  home.file."Library/Preferences/pnpm/config.yaml".text = ''
+    minimumReleaseAge: 4320
+  '';
+
   # ~/dev(project の置き場)
   home.activation.devDir = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     mkdir -p "$HOME/dev"
