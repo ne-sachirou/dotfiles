@@ -7,8 +7,8 @@
 .log/ti-*.log
 .log/tsserver.log
 .lsp/
+.mise.toml
 .tool-versions
-mise.toml
 node_modules/
 
 
