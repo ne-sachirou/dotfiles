@@ -5,7 +5,7 @@
   home.packages = with pkgs; [
     # --- runtime(D11)---
     # 無印の `go` / `nodejs` / `python3` / `rustc` は release 內の「既定」で、最新ではない
-    # (26.05 では go 1.26 / node 24 / python 3.13)。最新を使ふ爲に版つきの名前を指定する。
+    # (26.11 では go 1.27 / node 24 / python 3.14)。最新を使ふ爲に版つきの名前を指定する。
     # nixpkgs の release を更新した時は、此處の版も見直す。
     babashka
     go_1_27
@@ -34,7 +34,7 @@
     pstree
     ripgrep
     rlwrap
-    silver-searcher
+    silver-searcher-ng
     tree
     watch
     wget
