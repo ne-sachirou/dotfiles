@@ -27,18 +27,18 @@
     target/
   '';
 
-  # ~/.config/uv/uv.toml(uv。公開から 3 日經つた package だけを使ふ)
+  # ~/.config/uv/uv.toml(uv。公開から 1 日經つた package だけを使ふ)
   xdg.configFile."uv/uv.toml".source = ./uv/uv.toml;
 
-  # ~/.npmrc(npm。公開から 3 日經つた version だけを使ふ)
+  # ~/.npmrc(npm。公開から 1 日經つた version だけを使ふ)
   home.file.".npmrc".text = ''
-    min-release-age=3
+    min-release-age=1
   '';
 
   # pnpm の global 設定(macOS では ~/Library/Preferences/pnpm/config.yaml)。
-  # minimumReleaseAge は分単位。3 日 = 4320 分。
+  # minimumReleaseAge は分単位。1 日 = 1440 分。
   home.file."Library/Preferences/pnpm/config.yaml".text = ''
-    minimumReleaseAge: 4320
+    minimumReleaseAge: 1440
   '';
 
   # ~/dev(project の置き場)

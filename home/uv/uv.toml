@@ -2,4 +2,4 @@
 
 # Settings | uv#exclude-newer https://docs.astral.sh/uv/reference/settings/#exclude-newer
 # Package indexes | uv#Configuring exclude-newer for an index https://docs.astral.sh/uv/concepts/indexes/#configuring-exclude-newer-for-an-index
-exclude-newer = "3 days"
+exclude-newer = "1 day"
