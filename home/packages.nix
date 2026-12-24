@@ -22,6 +22,10 @@
     awscli2
     awslogs
     google-cloud-sdk
+    google-cloud-sql-proxy
+
+    # --- database ---
+    postgresql
 
     # --- 基本 CLI ---
     bash
