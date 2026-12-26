@@ -85,14 +85,14 @@
 (use-package company-terraform :init (company-terraform-init))
 
 (use-package consult
- 
+
   :bind
   (("C-c k" . consult-ripgrep)
    :map minibuffer-local-map
    ("C-r" . consult-history)))
 
 ; (use-package copilot
-;  
+;
 ;   :hook (prog-mode . copilot-mode)
 ;   :bind (:map copilot-completion-map
 ;               ("<tab>" . copilot-accept-completion)
@@ -108,7 +108,7 @@
 
 (use-package
   embark
- 
+
   :bind
   (("C-." . embark-act)   ;; 候補上でアクション選択
    ("C-;" . embark-dwim)  ;; 文脈でだいたい良いアクション
@@ -158,7 +158,7 @@
  (load-theme 'doom-molokai t))
 
 (use-package editorconfig
- 
+
   :config
   (editorconfig-mode 1))
 
@@ -168,7 +168,18 @@
 
 (use-package erlang)
 
-(use-package evil :config (evil-mode 1))
+(defun disable-evil-in-minibuffer ()
+  "minibuffer で Evil の keymap を無效にする。
+   On Emacs 31, when using Evil in minibuffers, the first state is `normal-mode` · Issue #2034 · emacs-evil/evil https://github.com/emacs-evil/evil/issues/2034"
+  (when (bound-and-true-p evil-local-mode)
+    (evil-local-mode -1)))
+
+(use-package
+ evil
+ :init (setq evil-want-minibuffer nil)
+ :config
+ (evil-mode 1)
+ (add-hook 'minibuffer-setup-hook #'disable-evil-in-minibuffer t))
 
 (use-package evil-indent-textobject)
 
@@ -213,7 +224,7 @@
 (use-package magit)
 
 (use-package marginalia
- 
+
   :init
   (marginalia-mode 1))
 
@@ -230,7 +241,7 @@
  :init (add-hook 'nix-mode-hook 'nixpkgs-fmt-on-save-mode))
 
 (use-package orderless
- 
+
   :custom
   (completion-styles '(orderless basic))
   (completion-category-defaults nil)
@@ -333,7 +344,7 @@
 (use-package typescript-mode)
 
 (use-package vertico
- 
+
   :init
   (vertico-mode 1))
 
