@@ -1,9 +1,10 @@
 ---
+
 name: codex-review-loop
 description: >-
-  `codex review` を base branch に向けて実行し、出た指摘を検討して妥当なものを修正する作業を、妥当な指摘が出なくなるまで繰り返すスキル。
-  ユーザーが「codex reviewを回して」「codexでレビューして直して」「codex reviewが通るまで繰り返して」等と言った時、または /codex-review-loop [base branch] で使用する。
-  引数に base branch を渡せる。省略時はリポジトリの既定ブランチ（main など）を使う。
+`codex review` を base branch に向けて実行し、出た指摘を検討して妥当なものを修正する作業を、妥当な指摘が出なくなるまで繰り返すスキル。
+ユーザーが「codex reviewを回して」「codexでレビューして直して」「codex reviewが通るまで繰り返して」等と言った時、または /codex-review-loop [base branch] で使用する。
+引数に base branch を渡せる。省略時はリポジトリの既定ブランチ（main など）を使う。
 ---
 
 # codex review ループ

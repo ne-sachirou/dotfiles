@@ -4,14 +4,14 @@
 
 ## 構成
 
-| 場所 | 內容 |
-|---|---|
-| `flake.nix` | input(nixpkgs / nix-darwin / home-manager / agenix / 非公開 repo / zsh・vim の plugin)と output(darwinConfigurations / formatter / devShells) |
-| `machines/<host>/` | システム設定(Homebrew cask・launchd・agenix の宣言)。現在の host は `ne-sachirou-hatena` のみ |
-| `home/` | ユーザー環境(zsh・git・vim・emacs・ssh・karabiner・terminal・mise・direnv など)。`home/default.nix` が各 module を import する |
-| `home/agents/` | Codex と Claude Code が共通に讀む指示 `AGENTS.md` と、自作 skill(`skills/<name>/SKILL.md`)の置き場 |
-| `bin/` | 自作 script(Babashka)。`git-gone`・`docker-gc`・`ag-godef` など |
-| `home/karabiner/karabiner.json`・`home/terminal/Molokai.terminal` | GUI で設定した app の設定。`task karabiner:save` / `task terminal:save` で repo へ取り込む |
+| 場所                                                              | 內容                                                                                                                                          |
+| ----------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `flake.nix`                                                       | input(nixpkgs / nix-darwin / home-manager / agenix / 非公開 repo / zsh・vim の plugin)と output(darwinConfigurations / formatter / devShells) |
+| `machines/<host>/`                                                | システム設定(Homebrew cask・launchd・agenix の宣言)。現在の host は `ne-sachirou-hatena` のみ                                                 |
+| `home/`                                                           | ユーザー環境(zsh・git・vim・emacs・ssh・karabiner・terminal・mise・direnv など)。`home/default.nix` が各 module を import する                |
+| `home/agents/`                                                    | Codex と Claude Code が共通に讀む指示 `AGENTS.md` と、自作 skill(`skills/<name>/SKILL.md`)の置き場                                            |
+| `bin/`                                                            | 自作 script(Babashka)。`git-gone`・`docker-gc`・`ag-godef` など                                                                               |
+| `home/karabiner/karabiner.json`・`home/terminal/Molokai.terminal` | GUI で設定した app の設定。`task karabiner:save` / `task terminal:save` で repo へ取り込む                                                    |
 
 `home/agents/AGENTS.md` は、`~/.claude/CLAUDE.md` と `~/.codex/AGENTS.md` へ symlink される **個人の全 project 共通の指示** である。この repo の作業指示は、この `AGENTS.md`(repo 直下)に書く。兩者を混同しない。
 

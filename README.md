@@ -2,12 +2,12 @@
 
 nix-darwin + home-manager(flake)で、MacBook を宣言的に管理する。
 
-| 場所 | 內容 |
-|---|---|
-| `flake.nix` | 入力(nixpkgs / nix-darwin / home-manager / agenix 等)と出力 |
-| `machines/<host>/` | システム設定(Homebrew cask・launchd・agenix の宣言) |
-| `home/` | ユーザー環境(zsh・git・vim・emacs・ssh・各種 tool) |
-| `bin/` | 自作 script(Babashka) |
+| 場所               | 內容                                                        |
+| ------------------ | ----------------------------------------------------------- |
+| `flake.nix`        | 入力(nixpkgs / nix-darwin / home-manager / agenix 等)と出力 |
+| `machines/<host>/` | システム設定(Homebrew cask・launchd・agenix の宣言)         |
+| `home/`            | ユーザー環境(zsh・git・vim・emacs・ssh・各種 tool)          |
+| `bin/`             | 自作 script(Babashka)                                       |
 
 祕密は agenix で暗號化し、暗號文は非公開 repo(`dotfiles-secrets`)に置く。鍵は 1Password に保管する。
 
