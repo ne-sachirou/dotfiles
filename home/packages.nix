@@ -3,6 +3,10 @@
 { pkgs, ... }:
 {
   home.packages = with pkgs; [
+    # --- AI ---
+    ollama
+    opencode
+
     # --- runtime(D11)---
     # 無印の `go` / `nodejs` / `python3` / `rustc` は release 內の「既定」で、最新ではない
     # (26.11 では go 1.27 / node 24 / python 3.14)。最新を使ふ爲に版つきの名前を指定する。
