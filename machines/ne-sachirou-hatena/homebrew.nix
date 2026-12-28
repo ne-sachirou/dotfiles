@@ -29,6 +29,8 @@
       "karabiner-elements"
       "notion"
       "obs"
+      # cask が Ollama の公式最新 release を追跡する。
+      "ollama-app"
       "zed"
     ];
 

@@ -4,7 +4,6 @@
 {
   home.packages = with pkgs; [
     # --- AI ---
-    ollama
     opencode
 
     # --- runtime(D11)---
