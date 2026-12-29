@@ -13,7 +13,7 @@ let
         value.source = skillsDir + "/${name}";
       }
       {
-        name = ".codex/skills/${name}";
+        name = "${if name == "segzi-seg-kana" then ".codex-utakata.c4se" else ".codex"}/skills/${name}";
         value.source = skillsDir + "/${name}";
       }
     ]) skillNames
@@ -30,6 +30,7 @@ in
 
   home.file = {
     ".codex/AGENTS.md".source = ./AGENTS.md;
+    ".codex-utakata.c4se/AGENTS.md".source = ./AGENTS-utakata.c4se.md;
     ".claude/CLAUDE.md".source = ./AGENTS.md;
   }
   // skillFiles;
