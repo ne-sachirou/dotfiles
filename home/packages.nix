@@ -50,6 +50,8 @@
 
     # --- 開發補助 ---
     gh
+    clj-kondo
+    cljstyle
     container-structure-test
     git-secrets
     go-task

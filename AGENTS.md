@@ -42,6 +42,8 @@ task check    # nix flake check
 task build    # darwin-rebuild build(適用しない)
 ```
 
+- `task fmt`・`task check`・`task build` が sandbox の制限で失敗した時は、Nix の cache や必要な資源への access を許可付きで再試行する。ユーザーはこの 3 task の實行を許可してゐる。都度の承認操作が求められた場合は、その承認を求めて完了させる。
+
 `task switch`(`sudo darwin-rebuild switch`)は system 全體を書き換へる。實行するのは、ユーザーが明示的に依賴した時だけにする。`task update`(`nix flake update`)も、lock が大きく動くため依賴された時だけ實行する。
 
 release の更新(nixpkgs / nix-darwin / home-manager の branch 名)は手動で行ふ。`flake.nix` の 3 つの version を揃へて書き換へ、`nix flake update` で lock を更新する。`machines/*/default.nix` の `system.stateVersion` と `home/default.nix` の `home.stateVersion` は、移行手順を讀まずに上げない。
