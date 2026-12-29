@@ -31,7 +31,6 @@
       "obs"
       # cask が Ollama の公式最新 release を追跡する。
       "ollama-app"
-      "zed"
     ];
 
     # Slack と Discord は會社の Self Service+ が導入・管理するので宣言しない。
