@@ -52,6 +52,8 @@ in
       aqua = "latest";
       # cosense CLI(nixpkgs に無い)。npm は Nix 版の nodejs を使ふ。
       "npm:@helpfeel/cosense-cli" = "latest";
+      # Nix 管理の Chromium と版を揃へる。
+      "npm:playwright" = pkgs.playwright.version;
     };
   };
 }

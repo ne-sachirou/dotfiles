@@ -1,6 +1,6 @@
 # CLI tool と global の runtime。
 # nixpkgs に無い物は mise(home/mise.nix)で入れる(D6, D11)。
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 {
   home.packages = with pkgs; [
     # --- AI ---
@@ -80,4 +80,7 @@
     sl
     (python3Packages.toPythonApplication python3Packages.huggingface-hub)
   ];
+
+  # Playwright の browser cache は user が install できる場所に置く。
+  home.sessionVariables.PLAYWRIGHT_BROWSERS_PATH = "${config.home.homeDirectory}/Library/Caches/ms-playwright";
 }
