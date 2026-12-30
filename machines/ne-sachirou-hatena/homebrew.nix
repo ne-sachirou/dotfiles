@@ -26,6 +26,7 @@
       "gimp"
       "github"
       "imageoptim"
+      "inkscape"
       "karabiner-elements"
       "notion"
       "obs"
