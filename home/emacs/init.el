@@ -339,6 +339,14 @@
  (smartparens-strict-mode t)
  :hook emacs-lisp-mode)
 
+(use-package
+ svelte-ts-mode
+ :mode "\\.svelte\\'"
+ :init
+ (setq treesit-extra-load-path
+       (cons (expand-file-name "tree-sitter" user-emacs-directory)
+             treesit-extra-load-path)))
+
 (use-package terraform-mode)
 
 (use-package typescript-mode)

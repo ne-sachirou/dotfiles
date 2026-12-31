@@ -73,6 +73,12 @@
       flake = false;
     };
 
+    # Emacs の Svelte Tree-sitter mode(nixpkgs に無い物)。
+    svelte-ts-mode = {
+      url = "github:leafOfTree/svelte-ts-mode";
+      flake = false;
+    };
+
     # agenix(D2)は Phase 6 で追加する。
   };
 

@@ -85,6 +85,7 @@
         "nix-darwin": "nix-darwin",
         "nixpkgs": "nixpkgs",
         "secrets": "secrets",
+        "svelte-ts-mode": "svelte-ts-mode",
         "vim-align": "vim-align",
         "vim-hatena": "vim-hatena",
         "vim-json5": "vim-json5",
@@ -111,6 +112,22 @@
       "original": {
         "type": "git",
         "url": "file:///Users/ne-sachirou/dev/ne-sachirou/dotfiles-secrets"
+      }
+    },
+    "svelte-ts-mode": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1782784388,
+        "narHash": "sha256-fA1yV8eUEdRS/KgHe9EY5FSahS/rq3Ig3VJJfL9y4WM=",
+        "owner": "leafOfTree",
+        "repo": "svelte-ts-mode",
+        "rev": "b1b5b4a5b09493063394a51d0f0f022645a18444",
+        "type": "github"
+      },
+      "original": {
+        "owner": "leafOfTree",
+        "repo": "svelte-ts-mode",
+        "type": "github"
       }
     },
     "vim-align": {
