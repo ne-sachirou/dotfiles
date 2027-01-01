@@ -73,12 +73,15 @@
 (use-package cider :hook clojure-mode)
 
 (use-package
- clojure-mode
- :init
- (add-to-list 'auto-mode-alist '("\\.clje\\'" . clojure-mode))
- (add-hook 'clojure-mode-hook 'eglot-ensure)
- :hook
- ((clojure-mode . smartparens-mode) (clojure-mode . subword-mode)))
+ clojure-ts-mode
+ :custom (clojure-ts-ensure-grammars nil)
+ :mode (("\\.clj\\'" . clojure-ts-mode)
+        ("\\.cljs\\'" . clojure-ts-mode)
+        ("\\.cljc\\'" . clojure-ts-mode)
+        ("\\.clje\\'" . clojure-ts-mode))
+ :hook ((clojure-ts-mode . eglot-ensure)
+        (clojure-ts-mode . smartparens-mode)
+        (clojure-ts-mode . subword-mode)))
 
 (use-package company :hook ((after-init . global-company-mode)))
 
@@ -115,11 +118,18 @@
    ("C-h B" . embark-bindings)))
 
 (use-package
- typescript-mode
- :init
- ; (add-to-list 'auto-mode-alist '("\\.tsx\\'" . web-mode))
- (add-to-list 'auto-mode-alist '("\\.tsx\\'" . typescript-mode))
- :hook eglot-ensure)
+ dockerfile-ts-mode
+ :ensure nil
+ :mode (("\\(?:Dockerfile\\|dockerfile\\|Containerfile\\|containerfile\\)\\(?:\\..*\\)?\\'"
+         . dockerfile-ts-mode)))
+
+(use-package
+ typescript-ts-mode
+ :ensure nil
+ :mode (("\\.ts\\'" . typescript-ts-mode)
+        ("\\.tsx\\'" . tsx-ts-mode))
+ :hook ((typescript-ts-mode . eglot-ensure)
+        (tsx-ts-mode . eglot-ensure)))
 
 (use-package company-web :init (require 'company-web-html))
 
@@ -147,8 +157,6 @@
  (safe-diminish "smartparens" 'smartparens-mode)
  (safe-diminish "undo-tree" 'undo-tree-mode))
 
-(use-package dockerfile-mode)
-
 (use-package
  doom-themes
  :config
@@ -167,6 +175,12 @@
 (use-package elscreen)
 
 (use-package erlang)
+
+(use-package erlang-ts
+ :mode (("\\.erl\\'" . erlang-ts-mode)
+        ("\\.hrl\\'" . erlang-ts-mode)
+        ("\\.xrl\\'" . erlang-ts-mode)
+        ("\\.yrl\\'" . erlang-ts-mode)))
 
 (defun disable-evil-in-minibuffer ()
   "minibuffer で Evil の keymap を無效にする。
@@ -211,14 +225,16 @@
 (use-package github-browse-file)
 
 (use-package
- go-mode
+ go-ts-mode
+ :ensure nil
+ :mode "\\.go\\'"
  :hook
- ((go-mode . eglot-ensure)
-  (go-mode . company-mode)
-  (go-mode
+ ((go-ts-mode . eglot-ensure)
+  (go-ts-mode . company-mode)
+  (go-ts-mode
    .
    (lambda ()
-     (add-hook 'before-save-hook 'gofmt-before-save nil t)))))
+     (add-hook 'before-save-hook #'gofmt nil t)))))
 
 (use-package transient)
 (use-package magit)
@@ -228,17 +244,23 @@
   :init
   (marginalia-mode 1))
 
-(use-package markdown-mode)
+(use-package markdown-ts-mode
+ :ensure nil
+ :mode (("\\.md\\'" . markdown-ts-mode)
+        ("\\.markdown\\'" . markdown-ts-mode)))
 
 (use-package
  nix-mode
  :init
- (add-to-list 'auto-mode-alist '("\\.nix\\'" . nix-mode))
- (add-hook 'nix-mode-hook 'eglot-ensure))
+ (add-hook 'nix-ts-mode-hook 'eglot-ensure))
+
+(use-package
+ nix-ts-mode
+ :mode "\\.nix\\'")
 
 (use-package
  nixpkgs-fmt
- :init (add-hook 'nix-mode-hook 'nixpkgs-fmt-on-save-mode))
+ :init (add-hook 'nix-ts-mode-hook 'nixpkgs-fmt-on-save-mode))
 
 (use-package orderless
 
@@ -330,7 +352,18 @@
   '((:command . "bb") (:exec . "%c %s"))
   :default "clojure"))
 
-(use-package rust-mode :init (setq rust-format-on-save t))
+(use-package
+ rust-mode
+ :init (setq rust-format-on-save t)
+ :config
+ (add-hook 'rust-ts-mode-hook
+           (lambda ()
+             (add-hook 'before-save-hook #'rust-before-save-method nil t)
+             (add-hook 'after-save-hook #'rust-after-save-method nil t))))
+
+(use-package rust-ts-mode
+ :ensure nil
+ :mode "\\.rs\\'")
 
 (use-package
  smartparens
@@ -349,8 +382,6 @@
 
 (use-package terraform-mode)
 
-(use-package typescript-mode)
-
 (use-package vertico
 
   :init
@@ -358,11 +389,15 @@
 
 (use-package vimrc-mode)
 
+(use-package yaml-ts-mode
+ :ensure nil
+ :mode (("\\.yaml\\'" . yaml-ts-mode)
+        ("\\.yml\\'" . yaml-ts-mode)))
+
 (use-package
  web-mode
  :mode (("\\.eta\\'" . web-mode))
  :config (setq web-mode-engines-alist '(("ejs" . "\\.eta\\'"))))
 
-(use-package yaml-mode)
 
 ;;; init.el ends here
